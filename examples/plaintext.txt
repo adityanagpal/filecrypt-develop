@@ -1,0 +1,17 @@
+!!! This is a secret to encrypt. !!!
+
+The contents of this file will be encrypted and the file shredded once you execute:
+
+    $ ../run -f example_conf.yaml -s secret-key.enc plaintext.txt
+
+To recover the contents of this file use:
+
+    $ ../run -f example_conf.yaml -s secret-key.enc -d plaintext.txt
+
+You can try keeping this plaintext version:
+
+    $ ../run -f example_conf.yaml -s secret-key.enc -k plaintext.txt
+
+but then to decrypt it, `--force` will have to be specified, to overwrite it:
+
+    $ ../run -f example_conf.yaml -s secret-key.enc -d --force plaintext.txt

@@ -1,0 +1,27 @@
+# Example configuration file.
+
+keys:
+    private: /home/bob/.ssh/secret.pem
+    public: /home/bob/.ssh/secret.pub
+    secrets: /opt/store/
+
+store: /home/bob/encrypt/stores.csv
+
+# Where to store the encrypted file; the folder MUST already exist and the user
+# have write permissions.
+out: /data/store/enc
+
+# Whether to securely delete the original plaintext file.
+shred: false
+
+# The logging section is entirely optional, and any of the fields below
+# can be omitted.  By default, logs at INFO level to stdout.
+#
+# See Python's logging module for details about the date format descriptor.
+# https://docs.python.org/2/howto/logging.html#logging-advanced-tutorial
+logging:
+  format: "%(asctime)s [%(levelname)-5s] %(message)s"
+  level: DEBUG
+  # The filename will always be appended to and named 'crytto.log'.
+  logdir: /var/log/crytto
+  datefmt: "%Y-%m-%d %H:%M:%S"

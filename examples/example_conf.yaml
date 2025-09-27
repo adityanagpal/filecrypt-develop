@@ -1,0 +1,21 @@
+# Encryption configuration.
+# See https://github.com/massenz/filencrypt
+
+keys:
+     private: /data/store/keys/test.pem
+     public: /data/store/keys/test.pub
+     secrets: /tmp
+
+store: /data/store/keys/keys.csv
+
+# Where to store the encrypted file; the folder MUST already exist and the user
+# have write permissions.
+# If not specified, the current directory will be used.
+out: /data/store/files
+
+# Whether to securely delete the original plaintext file.
+shred: false
+
+logging:
+   format: "%(asctime)s [%(levelname)-5s] %(message)s"
+   level: DEBUG
